@@ -153,8 +153,8 @@ chip_id = "0x8010"
 # The userdata partition this board installs into, in 4 KiB sectors: the geometry
 # scripts/install-pong-ufs-data.py and scripts/prepare-ipados18-ufs-layout.py check
 # against, and the same pair those scripts read from the device's own GPT.
-first_lba = 0x413248
-last_lba = 0x75A40EA
+first_lba = 0x21D3400
+last_lba = 0x39D33FF
 lba_bytes = 4096
 # The windows of the userdata image are the OS and SystemOS disk images of the IPSW, in
 # that order; the OS profile lists them ([userdata] windows of

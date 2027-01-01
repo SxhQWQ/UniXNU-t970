@@ -1,0 +1,25 @@
+name: build f2fs-resize
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the raw-syscall arm64 helper
+        run: |
+          set -euo pipefail
+          brew install lld >/dev/null 2>&1 || true
+          clang --target=aarch64-linux-android21 -nostdlib -static -O2 -fuse-ld=lld \
+            -Wl,--build-id=none -o f2fs-resize tools/f2fs-resize.c
+          file f2fs-resize
+          ls -la f2fs-resize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f2fs-resize
+          path: f2fs-resize

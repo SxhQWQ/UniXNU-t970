@@ -326,7 +326,7 @@ jobs:
           assert len(kept) == len(lines) - 2, 'expected exactly two missing Test INFs'
           p.write_text('\n'.join(kept) + '\n')
           PY
-          cp tools/fdt/sm8475-nothing-pong.dtb uefi-pong/Platforms/Nothing/pongPkg/FdtBlob/sm8475-nothing-pong.dtb
+          cp device/tools/fdt/sm8475-nothing-pong.dtb uefi-pong/Platforms/Nothing/pongPkg/FdtBlob/sm8475-nothing-pong.dtb
           shasum -a 256 uefi-pong/Platforms/Nothing/pongPkg/FdtBlob/sm8475-nothing-pong.dtb
       - uses: actions/download-artifact@v4
         continue-on-error: true

@@ -170,6 +170,7 @@ jobs:
             *) echo "ipsw_url must be an https URL, got: ${url}" >&2; exit 1 ;;
           esac
           rm -rf "${RUNNER_TEMP}/pong-userland" "${RUNNER_TEMP}/pong-ipsw-work"
+          python3 -m pip install --quiet pyhpke
           python3 device/scripts/prepare-pong-userland-from-ipsw.py \
             --ipsw-url "$url" \
             --work-dir "${RUNNER_TEMP}/pong-ipsw-work" \

@@ -16,8 +16,11 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq gcc-aarch64-linux-gnu
-          aarch64-linux-gnu-gcc -static -nostdlib -O2             -Wl,--build-id=none -o f2fs-resize tools/f2fs-resize.c
+          aarch64-linux-gnu-gcc -static -nostdlib -ffreestanding \
+            -fno-tree-loop-distribute-patterns -O2 \
+            -Wl,--build-id=none -o f2fs-resize tools/f2fs-resize.c
           file f2fs-resize
+          aarch64-linux-gnu-strip f2fs-resize
           ls -la f2fs-resize
       - uses: actions/upload-artifact@v4
         with:

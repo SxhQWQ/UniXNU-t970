@@ -313,11 +313,11 @@ jobs:
           # Mu_Basecore is provided separately by UniXNU feeds (out/feeds/mu_basecore-*),
           # and OpenSSL is unused (ENABLE_SECUREBOOT = "0").
           git -C uefi-pong submodule update --init --recursive --depth 1 Binaries Common/Mu Common/Mu_OEM_Sample Silicium-ACPI
-      - name: drop missing upstream uefi-pong test components
+      - name: restore missing upstream uefi-pong files
         run: |
           set -euo pipefail
-          # Chengdong-Yu/uefi-pong never committed Platforms/Nothing/pongPkg/Test/*
-          # but pong.dsc lists two test INFs there; EDK II fails with error 000E.
+          # Chengdong-Yu/uefi-pong omits Platforms/Nothing/pongPkg/Test/* (listed in
+          # pong.dsc) and sm8475-nothing-pong.dtb (referenced by pong.fdf).
           python3 - <<'PY'
           from pathlib import Path
           p = Path('uefi-pong/Platforms/Nothing/pongPkg/pong.dsc')
@@ -326,6 +326,8 @@ jobs:
           assert len(kept) == len(lines) - 2, 'expected exactly two missing Test INFs'
           p.write_text('\n'.join(kept) + '\n')
           PY
+          cp tools/fdt/sm8475-nothing-pong.dtb uefi-pong/Platforms/Nothing/pongPkg/FdtBlob/sm8475-nothing-pong.dtb
+          shasum -a 256 uefi-pong/Platforms/Nothing/pongPkg/FdtBlob/sm8475-nothing-pong.dtb
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:

@@ -100,7 +100,7 @@ volume = "UNIXNU"
 # above PONG_FAT_MAX_INITRD (128 MiB), and the 4096-byte PONGFAT1 header is
 # inside the payload image the package step repacks, so the volume stays well
 # below that bound.
-size_mib = 48
+size_mib = 64
 # The current runtime arguments this board brings up with: the ones scripts/build-ipados18-prelinked-boot.py
 # used to write, minus its boot-epoch (the ADT carries a software clock instead) and with the
 # applog list trimmed to the services the trace reads. DarwinBoot copies the line into a
